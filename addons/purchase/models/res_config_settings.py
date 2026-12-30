@@ -15,6 +15,7 @@ class ResConfigSettings(models.TransientModel):
     company_currency_id = fields.Many2one('res.currency', related='company_id.currency_id', string="Company Currency", readonly=True)
     group_warning_purchase = fields.Boolean("Purchase Warnings", implied_group='purchase.group_warning_purchase')
     module_account_3way_match = fields.Boolean("3-way matching: purchases, receptions and bills")
+    module_zgil_3way_match = fields.Boolean("3-way matching (Release to Pay)")
     module_purchase_requisition = fields.Boolean("Purchase Agreements")
     module_purchase_product_matrix = fields.Boolean("Purchase Grid Entry")
 

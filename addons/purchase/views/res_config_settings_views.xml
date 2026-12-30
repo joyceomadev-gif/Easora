@@ -39,6 +39,9 @@
                         </setting>
                     </block>
                     <block title="Invoicing" name="invoicing_settings_container">
+                        <setting id="three_way_matching" title="If enabled, activates Release-to-Pay 3-way matching on vendor bills comparing PO, receipt/order policy, and bill prices." help="Make sure you only pay bills for which you received or ordered the expected goods or services">
+                            <field name="module_zgil_3way_match" string="3-way matching"/>
+                        </setting>
                     </block>
                     <block title="Products" name="matrix_setting_container">
                         <setting id="variant_options" help="Purchase variants of a product using attributes (size, color, etc.)" documentation="/applications/sales/sales/products_prices/products/variants.html">
