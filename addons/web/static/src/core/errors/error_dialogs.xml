@@ -63,8 +63,8 @@
                     </button>
                     <div class="ps-3 pt-3">
                         <p class="m-0"><b t-esc="title or this.constructor.title"></b></p>
-                        <code t-if="props.name" t-esc="props.name"></code>
-                        <p class="m-0" t-if="props.message" t-esc="props.message"></p>
+                        <code t-if="props.name" t-esc="displayName"></code>
+                        <p class="m-0" t-if="props.message" t-esc="displayMessage"></p>
                         <p class="m-0" t-if="contextDetails" t-esc="contextDetails"></p>
                         <pre class="m-0 p-0 mt-2" t-esc="traceback or props.traceback"/>
                     </div>

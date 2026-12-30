@@ -41,6 +41,19 @@ export const odooExceptionTitleMap = new Map(
     })
 );
 
+function sanitizeErrorText(value) {
+    if (typeof value !== "string" || !value) {
+        return value;
+    }
+    return value
+        .replace(/\/opt\/odoo\//g, "/opt/easorar/")
+        .replace(/\/usr\/lib\/python3\/dist-packages\/odoo\//g, "/opt/easorar/core/odoo/")
+        .replace(/\bodoo\.(exceptions|addons|http|models|fields|api|tools|service|modules|sql_db)\b/g, "easorar.$1")
+        .replace(/\bOdooBot\b/g, "EasorarBot")
+        .replace(/\bOdoo\b/g, "Easorar")
+        .replace(/\bodoo\b/g, "easorar");
+}
+
 // -----------------------------------------------------------------------------
 // Generic Error Dialog
 // -----------------------------------------------------------------------------
@@ -58,6 +71,9 @@ export class ErrorDialog extends Component {
         });
         this.copyButtonRef = useRef("copyButton");
         this.popover = usePopover(Tooltip);
+        this.displayName = sanitizeErrorText(this.props.name);
+        this.displayMessage = sanitizeErrorText(this.props.message);
+        this.traceback = sanitizeErrorText(this.props.traceback);
         this.contextDetails = "Occured ";
         if (this.props.serverHost) {
             this.contextDetails += `on ${this.props.serverHost} `;
@@ -77,7 +93,7 @@ export class ErrorDialog extends Component {
 
     onClickClipboard() {
         browser.navigator.clipboard.writeText(
-            `${this.props.name}\n\n${this.props.message}\n\n${this.contextDetails}\n\n${this.props.traceback}`
+            `${this.displayName}\n\n${this.displayMessage}\n\n${this.contextDetails}\n\n${this.traceback}`
         );
         this.showTooltip();
     }
@@ -108,9 +124,11 @@ export class RPCErrorDialog extends ErrorDialog {
     setup() {
         super.setup();
         this.inferTitle();
-        this.traceback = this.props.traceback;
+        this.traceback = sanitizeErrorText(this.props.traceback);
         if (this.props.data && this.props.data.debug) {
-            this.traceback = `${this.props.data.debug}\nThe above server error caused the following client error:\n${this.traceback}`;
+            this.traceback = sanitizeErrorText(
+                `${this.props.data.debug}\nThe above server error caused the following client error:\n${this.props.traceback}`
+            );
         }
     }
     inferTitle() {
