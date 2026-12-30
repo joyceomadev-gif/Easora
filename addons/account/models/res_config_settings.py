@@ -81,6 +81,7 @@ class ResConfigSettings(models.TransientModel):
     show_sale_receipts = fields.Boolean(string='Sale Receipt', config_parameter='account.show_sale_receipts')
     module_account_budget = fields.Boolean(string='Budget Management')
     module_zgil_budget = fields.Boolean(string='Budget Management')
+    module_zgil_batch_payment = fields.Boolean(string='Batch Payments')
     module_account_payment = fields.Boolean(string='Invoice Online Payment')
     module_account_reports = fields.Boolean("Dynamic Reports")
     module_om_dynamic_reports = fields.Boolean("Dynamic Financial Reports")
