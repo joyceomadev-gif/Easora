@@ -1,8 +1,8 @@
 // @odoo-module ignore
 
 /* eslint-disable no-restricted-globals */
-const cacheName = "odoo-sw-cache";
-const homepageURL = "/odoo";
+const cacheName = "easorar-sw-cache";
+const homepageURL = "/easorar";
 const offLineURL = `${homepageURL}/offline`;
 
 let sessionInfo = null;

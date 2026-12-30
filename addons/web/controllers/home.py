@@ -37,13 +37,19 @@ class Home(http.Controller):
     def index(self, s_action=None, db=None, **kw):
         if request.db and request.session.uid and not is_user_internal(request.session.uid):
             return request.redirect_query('/web/login_successful', query=request.params)
-        return request.redirect_query('/odoo', query=request.params)
+        return request.redirect_query('/easorar', query=request.params)
 
     def _web_client_readonly(self, rule, args):
         return False
 
+    @http.route(['/odoo', '/odoo/<path:subpath>'], type='http', auth="none")
+    def redirect_odoo_to_easorar(self, subpath=None, **kw):
+        target = f'/easorar/{subpath}' if subpath else '/easorar'
+        params = {k: v for k, v in request.params.items() if k != 'subpath'}
+        return request.redirect_query(target, query=params, code=301)
+
     # ideally, this route should be `auth="user"` but that don't work in non-monodb mode.
-    @http.route(['/web', '/odoo', '/odoo/<path:subpath>', '/scoped_app/<path:subpath>'], type='http', auth="none", readonly=_web_client_readonly)
+    @http.route(['/web', '/easorar', '/easorar/<path:subpath>', '/scoped_app/<path:subpath>'], type='http', auth="none", readonly=_web_client_readonly)
     def web_client(self, s_action=None, **kw):
 
         # Ensure we have both a database and a user
