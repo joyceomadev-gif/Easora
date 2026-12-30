@@ -27,7 +27,6 @@ class ResConfigSettings(models.TransientModel):
     group_stock_sign_delivery = fields.Boolean("Signature", implied_group='stock.group_stock_sign_delivery')
     module_stock_picking_batch = fields.Boolean("Batch, Wave & Cluster Transfers")
     module_stock_barcode = fields.Boolean("Barcode Scanner")
-    module_zgil_stock_ext = fields.Boolean("Barcode Scanner (Easorar)")
     module_stock_barcode_barcodelookup = fields.Boolean("Stock Barcode Database")
     stock_move_email_validation = fields.Boolean(related='company_id.stock_move_email_validation', readonly=False)
     module_stock_sms = fields.Boolean("SMS Confirmation")
@@ -43,7 +42,6 @@ class ResConfigSettings(models.TransientModel):
     module_delivery_starshipit = fields.Boolean("Starshipit Connector")
     module_delivery_envia = fields.Boolean("Envia.com Connector")
     module_quality_control = fields.Boolean("Quality")
-    module_quality_control_oca = fields.Boolean("Quality Control")
     module_quality_control_worksheet = fields.Boolean("Quality Worksheet")
     group_stock_multi_locations = fields.Boolean('Storage Locations', implied_group='stock.group_stock_multi_locations',
         help="Store products in specific locations of your warehouse (e.g. bins, racks) and to track inventory accordingly.")

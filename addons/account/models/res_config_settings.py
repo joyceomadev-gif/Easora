@@ -80,10 +80,8 @@ class ResConfigSettings(models.TransientModel):
     group_cash_rounding = fields.Boolean(string="Cash Rounding", implied_group='account.group_cash_rounding')
     show_sale_receipts = fields.Boolean(string='Sale Receipt', config_parameter='account.show_sale_receipts')
     module_account_budget = fields.Boolean(string='Budget Management')
-    module_zgil_budget = fields.Boolean(string='Budget Management')
     module_account_payment = fields.Boolean(string='Invoice Online Payment')
     module_account_reports = fields.Boolean("Dynamic Reports")
-    module_om_dynamic_reports = fields.Boolean("Dynamic Financial Reports")
     module_account_check_printing = fields.Boolean("Allow check printing and deposits")
     module_account_batch_payment = fields.Boolean(string='Use batch payments',
         help='This allows you grouping payments into a single batch and eases the reconciliation process.\n'
@@ -91,9 +89,7 @@ class ResConfigSettings(models.TransientModel):
     module_account_iso20022 = fields.Boolean(string='SEPA Credit Transfer / ISO20022')
     module_account_sepa_direct_debit = fields.Boolean(string='Use SEPA Direct Debit')
     module_account_bank_statement_import_qif = fields.Boolean("Import .qif files")
-    module_om_account_bank_statement_import = fields.Boolean("Bank Statement Import")
     module_currency_rate_live = fields.Boolean(string="Automatic Currency Rates")
-    module_om_currency_rate_update = fields.Boolean(string="Automatic Currency Rates")
     module_account_intrastat = fields.Boolean(string='Intrastat')
     module_product_margin = fields.Boolean(string="Allow Product Margin")
     module_account_extract = fields.Boolean(string="Document Digitization")
@@ -268,11 +264,6 @@ class ResConfigSettings(models.TransientModel):
     @api.onchange('module_account_budget')
     def onchange_module_account_budget(self):
         if self.module_account_budget:
-            self.group_analytic_accounting = True
-
-    @api.onchange('module_zgil_budget')
-    def onchange_module_zgil_budget(self):
-        if self.module_zgil_budget:
             self.group_analytic_accounting = True
 
     @api.onchange('tax_exigibility')
