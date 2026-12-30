@@ -538,7 +538,7 @@ class ExportFormat(object):
         return f"{model_description} ({base})"
 
     def from_data(self, fields, columns_headers, rows):
-        """ Conversion method from Odoo's export data to whatever the
+        """ Conversion method from Easorar's export data to whatever the
         current export class outputs
 
         :params list fields: a list of fields to export
@@ -653,7 +653,7 @@ class CSVExport(ExportFormat, http.Controller):
             _logger.exception("Exception during request handling.")
             payload = json.dumps({
                 'code': 0,
-                'message': "Odoo Server Error",
+                'message': "Easorar Server Error",
                 'data': http.serialize_exception(exc)
             })
             raise InternalServerError(payload) from exc
@@ -701,7 +701,7 @@ class ExcelExport(ExportFormat, http.Controller):
             _logger.exception("Exception during request handling.")
             payload = json.dumps({
                 'code': 0,
-                'message': "Odoo Server Error",
+                'message': "Easorar Server Error",
                 'data': http.serialize_exception(exc)
             })
             raise InternalServerError(payload) from exc

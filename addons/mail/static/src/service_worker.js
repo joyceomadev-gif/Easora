@@ -146,11 +146,11 @@ async function storeLogs(logs, { download = false } = {}) {
  * @param {Client | ServiceWorker | MessagePort} [source] if set, will not open the channel on the source
  */
 async function openDiscussChannel(channelId, { action, joinCall = false, source } = {}) {
-    const discussURLRegexes = [new RegExp("/odoo/discuss")];
+    const discussURLRegexes = [new RegExp("/easorar/discuss")];
     if (action) {
         discussURLRegexes.push(
-            new RegExp(`/odoo/\\d+/action-${action}`),
-            new RegExp(`/odoo/action-${action}`)
+            new RegExp(`/easorar/\\d+/action-${action}`),
+            new RegExp(`/easorar/action-${action}`)
         );
     }
     let targetClient;
@@ -171,7 +171,7 @@ async function openDiscussChannel(channelId, { action, joinCall = false, source 
         return;
     }
     if (action) {
-        const url = new URL(`/odoo/action-${action}`, location.origin);
+        const url = new URL(`/easorar/action-${action}`, location.origin);
         url.searchParams.set("active_id", `discuss.channel_${channelId}`);
         if (joinCall) {
             url.searchParams.set("call", "accept");
@@ -206,7 +206,7 @@ async function openRecord(model, resId) {
             (client) => /^\/(odoo|scoped_app)(\/|$)/.test(new URL(client.url).pathname)
         );
     if (!targetClient) {
-        let url = "/odoo";
+        let url = "/easorar";
         if (model && resId) {
             url += model.includes(".") ? `/${model}/${resId}` : `/m-${model}/${resId}`;
         }
