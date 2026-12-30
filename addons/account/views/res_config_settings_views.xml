@@ -212,9 +212,6 @@
                                     </div>
                                 </div>
                             </setting>
-                            <setting id="account_batch_payment" string="Batch Payments" help="Group confirmed customer or vendor payments into a single batch to ease bank reconciliation.">
-                                <field name="module_zgil_batch_payment"/>
-                            </setting>
                             <setting id="qr_code_invoices" title="Add a QR-code to your invoices so that your customers can pay instantly with their mobile banking application." string="QR Codes" company_dependent="1" help="Add a payment QR-code to your invoices"
                                 documentation="/applications/finance/accounting/receivables/customer_invoices/epc_qr_code.html">
                                 <field name="qr_code" class="oe_inline"/>
