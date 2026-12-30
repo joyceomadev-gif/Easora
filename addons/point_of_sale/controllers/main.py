@@ -78,7 +78,7 @@ class PosController(PortalAccount):
             pos_session = request.env['pos.session'].sudo().search(domain, limit=1)
 
         if not pos_config or not pos_config.active or pos_config.has_active_session and not pos_session:
-            return request.redirect('/odoo/action-point_of_sale.action_client_pos_menu')
+            return request.redirect('/easorar/action-point_of_sale.action_client_pos_menu')
 
         if not pos_config.has_active_session:
             # Acquire an row-level lock on the pos_config record to prevent race conditions
@@ -90,7 +90,7 @@ class PosController(PortalAccount):
             try:
                 pos_config.open_ui()
             except UserError:
-                # Enable frontend error rendering so this backend route displays an Odoo error page.
+                # Enable frontend error rendering so this backend route displays an Easorar error page.
                 request.is_frontend = True
                 request.lang = request.env['res.lang']._get_data(code=request.env.lang)
                 raise
